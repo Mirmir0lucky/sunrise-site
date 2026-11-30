@@ -366,31 +366,6 @@ function renderSky(ctx: CanvasRenderingContext2D, s: Scene, time: number, view: 
     }
   }
   ctx.globalAlpha = 1;
-
-  const window9 = Math.floor(time / 9);
-  const meteor = rng(window9 * 7919 + 13);
-  const age = time - window9 * 9 - (1 + meteor() * 5);
-  if (age > 0 && age < 0.9 && meteor() < 0.8) {
-    const dir = meteor() < 0.5 ? -1 : 1;
-    const travel = s.width * 0.5 * age;
-    const hx = s.width * (0.15 + meteor() * 0.7) + dir * 0.87 * travel;
-    const hy = skyHeight * (0.05 + meteor() * 0.22) + 0.5 * travel;
-    const tx = hx - dir * 0.87 * 110;
-    const ty = hy - 0.5 * 110;
-    const life = Math.sin((age / 0.9) * Math.PI);
-    if (hy < skyHeight * 0.7) {
-      const trail = ctx.createLinearGradient(hx, hy, tx, ty);
-      trail.addColorStop(0, `rgba(255,243,228,${life})`);
-      trail.addColorStop(1, "rgba(255,243,228,0)");
-      ctx.strokeStyle = trail;
-      ctx.lineWidth = 1.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(hx, hy);
-      ctx.lineTo(tx, ty);
-      ctx.stroke();
-    }
-  }
 }
 
 function drawSun(s: Scene, buf: Uint32Array, time: number, view: View) {

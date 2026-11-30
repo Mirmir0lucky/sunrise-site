@@ -84,10 +84,6 @@ select optgroup {
   background: var(--background);
 }
 
-.site-header-inner {
-  border-bottom: 1px solid var(--line);
-}
-
 .glass-chrome[data-scrolled] {
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.55);
 }
@@ -1411,5 +1407,15 @@ select optgroup {
 @media (prefers-reduced-motion: reduce) {
   .parity-row summary svg {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contributor-avatar-label {
+    animation: contributor-avatar-label-in 100ms ease-out;
+  }
+
+  @keyframes contributor-avatar-label-in {
+    from { opacity: 0.84; transform: translateY(3px) scale(0.98); }
   }
 }

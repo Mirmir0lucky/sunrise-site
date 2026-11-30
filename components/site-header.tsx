@@ -78,7 +78,7 @@ function SiteHeaderView({ locale, t, releaseIds = [], launcher = null, pathname 
       data-menu-open={menuOpen || undefined}
     >
       <HeaderExtras />
-      <div className="site-header-inner mx-auto flex h-18 w-full max-w-7xl items-center gap-4 px-5 sm:px-8 lg:gap-6 lg:px-12 xl:gap-9">
+      <div className="mx-auto flex h-18 w-full max-w-7xl items-center gap-4 px-5 sm:px-8 lg:gap-6 lg:px-12 xl:gap-9">
         <LogoLink href={localePath(locale, "/")}>
           <span className="font-display text-[19px] font-semibold tracking-[-0.02em]">Sunrise</span>
         </LogoLink>

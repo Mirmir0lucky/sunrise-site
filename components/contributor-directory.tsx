@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { ChevronDownIcon, GitHubIcon, SearchIcon } from "@/components/icons";
 import type { Messages } from "@/components/i18n";
 import { format, type Locale } from "@/components/i18n-text";
@@ -35,9 +35,11 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
   );
   const visible = matching.slice(0, limit);
   const number = (n: number) => n.toLocaleString(locale);
-  const commitCount = (n: number) => n === 1 ? labels.oneCommit : format(labels.commits, { n: number(n) });
+  const commitCount = useCallback((n: number) => n === 1
+    ? labels.oneCommit
+    : format(labels.commits, { n: n.toLocaleString(locale) }), [labels.commits, labels.oneCommit, locale]);
 
-  const showAvatarLabel = (target: HTMLAnchorElement, login: string, commits: number) => {
+  const showAvatarLabel = useCallback((target: HTMLAnchorElement, login: string, commits: number) => {
     const grid = avatarGrid.current?.getBoundingClientRect();
     if (!grid) return;
     const photo = target.getBoundingClientRect();
@@ -48,7 +50,36 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
       left: Math.max(0, Math.min(centered, grid.width - AVATAR_LABEL_WIDTH)),
       top: photo.top - grid.top,
     });
-  };
+  }, []);
+
+  const avatarLinks = useMemo(() => showAvatars ? (
+    <ul className="mt-3 flex flex-wrap gap-2 border border-line bg-surface p-4">
+      {contributors.map(({ login, avatar, url, commits }) => (
+        <li key={login}>
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            onPointerEnter={(event) => {
+              if (event.pointerType !== "touch") showAvatarLabel(event.currentTarget, login, commits);
+            }}
+            onPointerLeave={(event) => {
+              if (document.activeElement !== event.currentTarget) setAvatarLabel(null);
+            }}
+            onFocus={(event) => showAvatarLabel(event.currentTarget, login, commits)}
+            onBlur={() => setAvatarLabel(null)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setAvatarLabel(null);
+            }}
+            className="block rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <Image src={avatar} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full border border-line object-cover hover:border-accent-ink" />
+            <span className="sr-only">@{login} · {commitCount(commits)} {newTab}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null, [showAvatars, contributors, showAvatarLabel, commitCount, newTab]);
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -127,38 +158,12 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
       </button>
 
       <div ref={avatarGrid} id={avatarGridId} hidden={!showAvatars} className="relative">
-        {showAvatars && (
-          <ul className="mt-3 flex flex-wrap gap-2 border border-line bg-surface p-4">
-            {contributors.map(({ login, avatar, url, commits }) => (
-              <li key={login}>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onPointerEnter={(event) => {
-                    if (event.pointerType !== "touch") showAvatarLabel(event.currentTarget, login, commits);
-                  }}
-                  onPointerLeave={(event) => {
-                    if (document.activeElement !== event.currentTarget) setAvatarLabel(null);
-                  }}
-                  onFocus={(event) => showAvatarLabel(event.currentTarget, login, commits)}
-                  onBlur={() => setAvatarLabel(null)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") setAvatarLabel(null);
-                  }}
-                  className="block rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <Image src={avatar} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full border border-line object-cover hover:border-accent-ink" />
-                  <span className="sr-only">@{login} · {commitCount(commits)} {newTab}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        {avatarLinks}
         {showAvatars && avatarLabel && (
           <div
+            key={avatarLabel.login}
             aria-hidden="true"
-            className="pointer-events-none absolute z-10 -mt-2 max-w-full -translate-y-full border border-line bg-sky-surface px-2.5 py-1.5 text-sm shadow-lg"
+            className="contributor-avatar-label pointer-events-none absolute z-10 -mt-2 max-w-full -translate-y-full border border-line bg-sky-surface px-2.5 py-1.5 text-sm shadow-lg"
             style={{ width: AVATAR_LABEL_WIDTH, left: avatarLabel.left, top: avatarLabel.top }}
           >
             <div className="break-all font-medium text-foreground">@{avatarLabel.login}</div>
