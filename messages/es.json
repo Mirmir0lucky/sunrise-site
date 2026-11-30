@@ -116,8 +116,11 @@
       "titleFallback": "Hecho por sus colaboradores.",
       "lead": "Todos los que tienen commits en Horizon, a través de {repo}, primero los que más.",
       "all": "Colaboradores en GitHub",
-      "more": "Mostrar {n} colaboradores más",
-      "less": "Ocultar colaboradores adicionales",
+      "search": "Busca por nombre o usuario de GitHub",
+      "results": "{shown} de {total} colaboradores",
+      "profile": "Perfil de GitHub",
+      "empty": "No hay colaboradores que coincidan con la búsqueda.",
+      "more": "Mostrar más colaboradores",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },

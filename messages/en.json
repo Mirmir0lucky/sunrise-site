@@ -116,8 +116,11 @@
       "titleFallback": "Built by its contributors.",
       "lead": "Everyone with commits in Horizon, through {repo}, most commits first.",
       "all": "GitHub contributors",
-      "more": "Show {n} more contributors",
-      "less": "Hide additional contributors",
+      "search": "Search by name or GitHub username",
+      "results": "Showing {shown} of {total} contributors",
+      "profile": "GitHub profile",
+      "empty": "No contributors match that search.",
+      "more": "Show more contributors",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },

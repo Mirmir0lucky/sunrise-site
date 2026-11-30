@@ -139,27 +139,25 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <Community locale={locale} />
       <Parity locale={locale} />
       <Contributors locale={locale} />
-      <section aria-labelledby="home-download-title" className="mx-auto w-full max-w-7xl px-5 pt-12 pb-10 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-6 border-y border-line py-6 sm:py-10">
-          <div className="min-w-0">
-            <h2 id="home-download-title" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {t.title}
-            </h2>
-            <p className="mt-2 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
-            <div className="mt-4 flex flex-wrap gap-2.5 text-sm">
-              <a href={GITHUB_URL} className="sun-button-secondary inline-flex min-h-10 items-center gap-2 px-3.5 py-2">
-                <GitHubIcon className="size-4" />
-                {t.github}
-              </a>
-              <a href={CONTRIBUTORS_URL} className="sun-button-secondary inline-flex min-h-10 items-center px-3.5 py-2">
-                {t.contributors}
-              </a>
-            </div>
+      <section aria-labelledby="home-download-title" className="mx-auto w-full max-w-5xl px-5 pt-12 pb-10 sm:px-8 lg:px-10">
+        <div className="border border-accent-ink/70 bg-surface px-6 py-8 text-center sm:px-10 sm:py-12" style={{ boxShadow: "0 5px 0 color-mix(in srgb, var(--accent-ink) 45%, var(--background)), inset 0 2px 0 var(--accent-ink)" }}>
+          <h2 id="home-download-title" className="font-display text-3xl font-semibold tracking-tight text-accent-ink sm:text-4xl">
+            {t.title}
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
+              <DownloadIcon className="size-4" />
+              {t.download}
+            </Link>
+            <a href={GITHUB_URL} className="sun-button-secondary inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
+              <GitHubIcon className="size-4" />
+              {t.github}
+            </a>
+            <a href={CONTRIBUTORS_URL} className="sun-button-secondary inline-flex min-h-12 items-center justify-center px-5 py-2">
+              {t.contributors}
+            </a>
           </div>
-          <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
-            <DownloadIcon className="size-4" />
-            {t.download}
-          </Link>
         </div>
       </section>
     </main>

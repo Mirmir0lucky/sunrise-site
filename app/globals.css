@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* OLED black with a warm highlight reserved for primary actions. */
+  /* OLED black with lavender accents. */
   --background: #000;
   --control-radius: 0;
   --foreground: #f7f6f3;
   --muted: #b1b0b6;
-  --surface: #0d0d10;
-  --sky-surface: #121215;
-  --lavender: #19191e;
-  --line: #303038;
-  --accent: #ffe1a1;
-  --accent-ink: #ffb36e;
-  --brand: #9d3921;
-  --brand-hover: #ac3e21;
-  --action: #ff945e;
+  --surface: #101017;
+  --sky-surface: #171522;
+  --lavender: #221c31;
+  --line: #373044;
+  --accent: #eadcff;
+  --accent-ink: #d0afff;
+  --brand: #64439d;
+  --brand-hover: #7652b1;
+  --action: #cfaeff;
   --neon: var(--action);
-  --action-hover: #ffad7d;
-  --action-ink: #1a1009;
+  --action-hover: #e0c9ff;
+  --action-ink: #211333;
   --warning-ink: #f5cd8b;
   --warm-ink: #f5be9d;
   --danger-ink: #ffb6b0;
@@ -1032,7 +1032,7 @@ select optgroup {
   --button-hover: var(--action-hover);
   --button-ink: var(--action-ink);
   --button-stroke: var(--action);
-  --button-shadow: #ac502e;
+  --button-shadow: color-mix(in srgb, var(--action) 58%, #000);
   min-width: 0;
   border: 2px solid var(--button-stroke);
   border-radius: var(--control-radius);
@@ -1248,7 +1248,7 @@ select optgroup {
 }
 
 .footer-wordmark span:hover {
-  color: var(--action);
+  color: #ff945e;
 }
 
 @media (prefers-reduced-motion: no-preference) {
