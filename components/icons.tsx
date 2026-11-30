@@ -99,6 +99,14 @@ export function ExternalLinkIcon(props: IconProps) {
   );
 }
 
+export function LinkIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <path d="M10 13a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7m.4 4.6a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7" />
+    </LineIcon>
+  );
+}
+
 export function TagIcon(props: IconProps) {
   return (
     <LineIcon {...props}>

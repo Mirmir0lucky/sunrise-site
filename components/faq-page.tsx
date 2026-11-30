@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaqQuestionLink } from "@/components/faq-question-link";
 import { GAME_REF, GAME_REPO, GAME_URL } from "@/components/game-repo";
 import { getMessages, rich, type Locale } from "@/components/i18n";
 import { format, localePath } from "@/components/i18n-text";
@@ -32,14 +33,15 @@ export function FaqPage({ locale }: { locale: Locale }) {
       );
     };
   const values = { repo: GAME_REPO, ref: GAME_REF };
-  const items = t.items.map((item) => ({ q: item.q, a: format(item.a, values) }));
+  const items = t.items.map((item) => ({ ...item, a: format(item.a, values) }));
+  const pagePath = localePath(locale, "/faq");
 
   return (
     <main>
       <JsonLd
         data={{
           "@type": "FAQPage",
-          url: absolute(localePath(locale, "/faq")),
+          url: absolute(pagePath),
           inLanguage: locale,
           mainEntity: items.map((item) => ({
             "@type": "Question",
@@ -58,8 +60,16 @@ export function FaqPage({ locale }: { locale: Locale }) {
 
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           {items.map((item) => (
-            <section key={item.q} className="min-w-0 border border-line bg-surface p-5 sm:p-6">
-              <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
+            <section id={item.id} key={item.id} className="min-w-0 scroll-mt-24 border border-line bg-surface p-5 target:border-accent-ink sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
+                <FaqQuestionLink
+                  href={pagePath + "#" + item.id}
+                  label={format(t.copyLink, { question: item.q })}
+                  copied={t.linkCopied}
+                  manual={t.copyManually}
+                />
+              </div>
               <p className="mt-4">
                 {rich(item.a, {
                   horizon: out(UPSTREAM_URL),
