@@ -176,7 +176,7 @@ export function DocsSearch({ index, onNavigate }: { index: DocIndexEntry[]; onNa
                   go(r);
                 }}
                 onMouseEnter={() => setActive(i)}
-                className={`cursor-pointer px-3 py-2 transition-colors ${i === active ? "bg-sky-surface" : ""}`}
+                className={`cursor-pointer border-s-2 px-3 py-2 transition-colors ${i === active ? "border-accent-ink bg-sky-surface" : "border-transparent"}`}
               >
                 <span className="block text-sm font-medium text-foreground">{r.title}</span>
                 <span className="mt-0.5 block text-xs text-muted">{r.context}</span>

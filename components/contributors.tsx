@@ -67,8 +67,12 @@ export async function Contributors({ locale }: { locale: Locale }) {
           </a>
         </div>
 
-        {contributors && count > 0 && (
+        {contributors && count > 0 ? (
           <ContributorDirectory contributors={contributors} locale={locale} labels={t} newTab={common.newTab} />
+        ) : (
+          <p className="mt-5 border border-line bg-surface p-4 text-muted">
+            {contributors === null ? t.unavailable : t.noEntries}
+          </p>
         )}
       </div>
     </section>

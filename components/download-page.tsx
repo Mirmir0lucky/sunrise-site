@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getLauncherRelease, type LauncherRelease, type ReleaseAsset } from "@/components/github-releases";
+import { getLauncherRelease, type LauncherLookup, type ReleaseAsset } from "@/components/github-releases";
 import { HorizonScene } from "@/components/horizon-scene";
 import { AppleIcon, DownloadIcon, ExternalLinkIcon, LinuxIcon, WindowsIcon } from "@/components/icons";
 import { GITHUB_URL } from "@/components/links";
@@ -49,8 +49,20 @@ function Note({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Downloads({ launcher }: { launcher: LauncherRelease }) {
-  const { windowsSetup, windowsZip, linuxAppImage, linuxTar, macosDmg } = launcher.files;
+function PlatformUnavailable({ launcher, platform }: { launcher: LauncherLookup; platform: string }) {
+  if (launcher === null) {
+    return (
+      <p>
+        The {platform} download could not be checked.{" "}
+        <a href={LAUNCHER_RELEASES} className="text-accent-ink underline underline-offset-4">Browse releases on GitHub</a>.
+      </p>
+    );
+  }
+  return <p>{launcher === "none" ? `The first ${platform} launcher has not been released yet.` : `This release has no ${platform} launcher.`}</p>;
+}
+
+function Downloads({ launcher }: { launcher: LauncherLookup }) {
+  const { windowsSetup, windowsZip, linuxAppImage, linuxTar, macosDmg } = launcher && launcher !== "none" ? launcher.files : {};
   return (
     <div className="grid gap-5 lg:grid-cols-3">
       <System id="windows" icon={<WindowsIcon className="size-5" />} name="Windows">
@@ -71,7 +83,7 @@ function Downloads({ launcher }: { launcher: LauncherRelease }) {
             </Note>
           </>
         ) : (
-          <p>This release has no Windows launcher.</p>
+          <PlatformUnavailable launcher={launcher} platform="Windows" />
         )}
       </System>
 
@@ -92,7 +104,7 @@ function Downloads({ launcher }: { launcher: LauncherRelease }) {
             </p>
           </>
         ) : (
-          <p>This release has no Linux launcher.</p>
+          <PlatformUnavailable launcher={launcher} platform="Linux" />
         )}
       </System>
 
@@ -109,7 +121,7 @@ function Downloads({ launcher }: { launcher: LauncherRelease }) {
             </Note>
           </>
         ) : (
-          <p>There is no macOS launcher in this release yet. For now Sunrise&apos;s launcher runs on Windows and Linux.</p>
+          <PlatformUnavailable launcher={launcher} platform="macOS" />
         )}
       </System>
     </div>
@@ -147,27 +159,7 @@ export async function DownloadPage() {
       </section>
 
       <div className="mx-auto w-full max-w-6xl px-6 pb-24 lg:px-10">
-        {launcher === "none" ? (
-          <div className="glass-panel max-w-2xl rounded-2xl border border-line p-7">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">Coming soon</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Sunrise&apos;s first launcher hasn&apos;t been released yet. When it is, its downloads for Windows and Linux appear here.
-            </p>
-          </div>
-        ) : launcher ? (
-          <Downloads launcher={launcher} />
-        ) : (
-          <div className="glass-panel max-w-2xl rounded-2xl border border-line p-7">
-            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">Downloads are on GitHub</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              This page couldn&apos;t reach GitHub just now. The launcher&apos;s releases are listed{" "}
-              <a href={LAUNCHER_RELEASES} className="text-accent-ink underline decoration-accent/40 underline-offset-4">
-                on GitHub
-              </a>
-              .
-            </p>
-          </div>
-        )}
+        <Downloads launcher={launcher} />
         {launcher && launcher !== "none" && (
           <p className="mt-10 text-sm text-muted">
             Every release carries <code>SHA256SUMS</code>, the checksums of its files.{" "}

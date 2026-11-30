@@ -61,7 +61,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           {items.map((item) => (
             <section id={item.id} key={item.id} className="min-w-0 scroll-mt-24 border border-line bg-surface p-5 target:border-accent-ink sm:p-6">
-              <div className="flex items-start justify-between gap-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
                 <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
                 <FaqQuestionLink
                   href={pagePath + "#" + item.id}
