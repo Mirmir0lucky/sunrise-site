@@ -36,6 +36,7 @@
       "privacy": "Política de privacidad"
     },
     "linksLabel": "Más",
+    "backToTop": "Sunrise — Volver arriba",
     "links": {
       "faq": "FAQ",
       "apiGaps": "Brechas de API"
@@ -76,7 +77,7 @@
         },
         "native": {
           "title": "Nativo en tres plataformas",
-          "body": "Linux, macOS en Apple Silicon o Intel, y Windows en x64 o ARM. Los mundos salen de una adaptación a Rust de los generadores vanilla, dibujados con los modelos de bloques, la iluminación, el cielo y la niebla de vanilla."
+          "body": "El launcher es compatible con Windows x64, Linux x86_64 y Mac con Apple Silicon. Los mundos salen de una adaptación a Rust de los generadores vanilla, dibujados con los modelos de bloques, la iluminación, el cielo y la niebla de vanilla."
         },
         "open": {
           "title": "Código abierto",
@@ -128,6 +129,21 @@
       "siteTitle": "Este sitio",
       "siteLead": "playsunrise.net lo hacen Xmilon y Umut, en {repo}, y parte del sitio de Horizon.",
       "originalSite": "Hizo el sitio original de Horizon"
+    },
+    "platforms": {
+      "title": "Juega en tu ordenador",
+      "lead": "Sunrise ofrece versiones nativas del launcher para Windows, Linux y macOS.",
+      "windows": "Usa el instalador o descarga un ZIP portátil.",
+      "linux": "Ejecuta la AppImage o descomprime el archivo .tar.gz.",
+      "macos": "Descarga la imagen de disco para Mac con Apple Silicon.",
+      "download": "Descargar para"
+    },
+    "closing": {
+      "title": "Prueba Sunrise en tu equipo.",
+      "lead": "Descarga el launcher para Windows, macOS o Linux y ejecuta Sunrise con tu propia copia de Minecraft: Java Edition 26.3.",
+      "download": "Descargar el launcher",
+      "github": "Dale una estrella en GitHub",
+      "contributors": "Conoce a los colaboradores"
     },
     "parity": {
       "harnesses": "pruebas diferenciales cuando empezamos: cada una pasa las mismas entradas por Sunrise y por el cliente y el servidor vanilla, y compara lo que sale.",

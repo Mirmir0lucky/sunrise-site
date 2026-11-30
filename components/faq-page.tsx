@@ -54,10 +54,10 @@ export function FaqPage({ locale }: { locale: Locale }) {
           <span className="block">{t.titleA}</span>
           <span className="text-accent block pb-1">{t.titleB}</span>
         </h1>
-        <p className="mt-6 text-lg text-white/70">{t.lead}</p>
+        <p className="page-intro mt-5 text-lg text-muted">{t.lead}</p>
 
         {items.map((item) => (
-          <section key={item.q} className="glass-panel soft-press mt-6 rounded-2xl border border-line/60 px-6 py-6 first-of-type:mt-12 sm:px-8 sm:py-7">
+          <section key={item.q} className="glass-panel mt-4 border border-line px-5 py-5 sm:px-7 sm:py-6">
             <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
             <p className="mt-4">
               {rich(item.a, {

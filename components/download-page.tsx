@@ -13,14 +13,14 @@ const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", ye
 
 function FileButton({ asset, primary, children }: { asset: ReleaseAsset; primary?: boolean; children: ReactNode }) {
   const look = primary
-    ? "sun-button bg-brand text-white hover:bg-brand-hover"
-    : "glass-panel border border-line text-foreground";
+    ? "sun-button"
+    : "sun-button-secondary";
   return (
-    <a href={asset.url} className={`soft-press inline-flex min-h-11 items-center gap-2.5 rounded-[10px] px-4 py-2 text-[15px] font-medium ${look}`}>
+    <a href={asset.url} className={`inline-flex min-h-11 max-w-full items-center gap-2.5 px-4 py-2 text-[15px] ${look}`}>
       <DownloadIcon className="size-[17px] shrink-0" />
       <span>
         {children}
-        <span className={`block text-xs font-normal ${primary ? "text-white/80" : "text-muted"}`}>
+        <span className="block [overflow-wrap:anywhere] text-xs font-medium opacity-85">
           {asset.name} · {megabytes(asset.size)}
         </span>
       </span>
@@ -30,7 +30,7 @@ function FileButton({ asset, primary, children }: { asset: ReleaseAsset; primary
 
 function System({ id, icon, name, children }: { id: string; icon: ReactNode; name: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="glass-panel scroll-mt-24 rounded-2xl border border-line p-6 sm:p-7">
+    <section id={id} aria-labelledby={`${id}-title`} className="glass-panel scroll-mt-24 border border-line p-6 sm:p-7">
       <h2 id={`${id}-title`} className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-[-0.02em] text-foreground">
         {icon}
         {name}
@@ -42,7 +42,7 @@ function System({ id, icon, name, children }: { id: string; icon: ReactNode; nam
 
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-xl bg-lavender px-4 py-3 text-sm leading-relaxed">
+    <div className="border-l-2 border-line bg-lavender px-4 py-3 text-sm leading-relaxed">
       <p className="font-medium text-foreground">{title}</p>
       <p className="mt-1">{children}</p>
     </div>

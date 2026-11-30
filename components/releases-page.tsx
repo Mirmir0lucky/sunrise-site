@@ -89,7 +89,7 @@ function ReleaseBody({ release, t, newTab }: { release: Release; t: T; newTab: s
               <li key={a.name}>
                 <a
                   href={a.url}
-                  className="inline-flex items-center gap-2 rounded-lg bg-lavender px-3 py-2 text-sm text-muted transition-colors hover:bg-sky-surface hover:text-foreground"
+                  className="inline-flex items-center gap-2 ui-button bg-lavender px-3 py-2 text-sm text-muted transition-colors hover:bg-sky-surface hover:text-foreground"
                 >
                   <DownloadIcon className="size-4" />
                   {a.name}
@@ -150,7 +150,7 @@ export async function ReleasesPage({ locale }: { locale: Locale }) {
             <div className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(240)}>
               <a
                 href="#all-releases"
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-brand px-5 text-[15px] font-medium text-white transition-colors hover:bg-brand-hover"
+                className="sun-button inline-flex min-h-12 items-center justify-center gap-2.5 px-5 py-2 text-base"
               >
                 {t.browse}
               </a>
@@ -158,7 +158,7 @@ export async function ReleasesPage({ locale }: { locale: Locale }) {
                 href={RELEASES_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] bg-lavender px-5 text-[15px] font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-sky-surface"
+                className="sun-button-secondary inline-flex min-h-12 items-center justify-center gap-2.5 px-5 py-2 text-base"
               >
                 <GitHubIcon className="size-[17px]" />
                 {t.allOnGitHub}
@@ -168,7 +168,7 @@ export async function ReleasesPage({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div aria-hidden className="h-[clamp(180px,30svh,320px)] shrink-0 lg:h-[clamp(130px,16svh,220px)]" />
+        <div aria-hidden className="h-24 shrink-0 sm:h-32" />
       </section>
 
       <section id="all-releases" aria-labelledby="all-releases-title" className="scroll-mt-20 pt-16 pb-24 sm:pt-24 sm:pb-32">

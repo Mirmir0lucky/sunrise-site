@@ -27,8 +27,8 @@ export function About({ locale }: { locale: Locale }) {
       );
     };
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-14 pt-8 pb-8">
-      <div className="mx-auto w-full max-w-6xl px-6 lg:px-10">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pt-14 pb-12 sm:pt-20">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-[minmax(0,25rem)_3rem_minmax(0,1fr)_3rem_23rem]">
           <div className="reveal relative z-20 lg:col-start-1 lg:row-start-1">
             <p className="flex items-center gap-2.5 text-sm font-medium text-muted">
@@ -102,11 +102,11 @@ export function About({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <ul className="mt-10 grid gap-10 md:grid-cols-3">
+        <ul className="mt-12 grid gap-3 md:grid-cols-3">
           {POINTS.map((point) => (
-            <li key={point.key} className="reveal">
-              <h3 className="flex items-center gap-2.5 text-lg font-medium text-foreground">
-                <point.icon className="size-5 shrink-0" />
+            <li key={point.key} className="feature-card" style={{ borderRadius: "var(--control-radius)" }}>
+              <h3 className="flex items-center gap-3 font-display text-lg font-semibold text-foreground">
+                <span className="feature-icon"><point.icon className="size-5" aria-hidden /></span>
                 {t.points[point.key].title}
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-pretty text-muted">{t.points[point.key].body}</p>

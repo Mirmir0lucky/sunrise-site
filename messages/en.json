@@ -36,6 +36,7 @@
       "privacy": "Privacy policy"
     },
     "linksLabel": "More",
+    "backToTop": "Sunrise — Back to top",
     "links": {
       "faq": "FAQ",
       "apiGaps": "API gaps"
@@ -76,7 +77,7 @@
         },
         "native": {
           "title": "Native on three platforms",
-          "body": "Linux, macOS on Apple Silicon or Intel, and Windows on x64 or ARM. Worlds come from a Rust port of the vanilla generators, drawn with vanilla's block models, lighting, sky and fog."
+          "body": "The launcher supports Windows x64, Linux x86_64 and Macs with Apple Silicon. Worlds come from a Rust port of the vanilla generators, drawn with vanilla's block models, lighting, sky and fog."
         },
         "open": {
           "title": "Open source",
@@ -128,6 +129,21 @@
       "siteTitle": "This site",
       "siteLead": "playsunrise.net is made by Xmilon and Umut, in {repo}, and grew out of the Horizon site.",
       "originalSite": "Made the original Horizon site"
+    },
+    "platforms": {
+      "title": "Play on your desktop",
+      "lead": "Sunrise has native launcher builds for Windows, Linux and macOS.",
+      "windows": "Use the installer or download a portable ZIP.",
+      "linux": "Run the AppImage or unpack the .tar.gz archive.",
+      "macos": "Get the disk image for Macs with Apple Silicon.",
+      "download": "Download for"
+    },
+    "closing": {
+      "title": "Try Sunrise on your machine.",
+      "lead": "Download the launcher for Windows, macOS or Linux and run Sunrise with your own copy of Minecraft: Java Edition 26.3.",
+      "download": "Download the launcher",
+      "github": "Star on GitHub",
+      "contributors": "Meet the contributors"
     },
     "parity": {
       "harnesses": "differential harnesses when we started: each drives the same inputs through Sunrise and through the vanilla client and server, and compares what comes out.",
