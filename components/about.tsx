@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChipIcon, CodeIcon, DriveIcon, ExternalLinkIcon, SunriseLogo } from "@/components/icons";
+import { ChipIcon, CodeIcon, DriveIcon, ExternalLinkIcon } from "@/components/icons";
 import { getMessages, type Locale } from "@/components/i18n";
 import { rich } from "@/components/i18n-text";
 import { CONTRIBUTORS_URL, MOD_API_AUTHOR_URL, MOD_API_REPO_URL, NEOFORGE_URL, PROFILER_HELPER_URL, UPSTREAM_URL } from "@/components/links";
@@ -29,12 +29,9 @@ export function About({ locale }: { locale: Locale }) {
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-20 pt-14 pb-12 sm:pt-20">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid lg:grid-cols-[minmax(0,25rem)_3rem_minmax(0,1fr)_3rem_23rem]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-x-10">
           <div className="reveal relative z-20 lg:col-start-1 lg:row-start-1">
-            <p className="flex items-center gap-2.5 text-sm font-medium text-muted">
-              {t.eyebrow}
-              <SunriseLogo className="h-4 w-auto" />
-            </p>
+            <p className="text-sm font-medium text-muted">{t.eyebrow}</p>
             <h2
               id="about-title"
               className="mt-5 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-foreground"
@@ -43,7 +40,7 @@ export function About({ locale }: { locale: Locale }) {
             </h2>
           </div>
 
-          <div className="reveal relative z-20 mt-5 lg:col-span-3 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:pt-8">
+          <div className="reveal relative z-20 mt-5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:pt-8">
             <p className="text-lg leading-relaxed text-pretty text-muted">
               {t.lead}
             </p>
@@ -90,14 +87,14 @@ export function About({ locale }: { locale: Locale }) {
           </div>
 
           <div
-            className="reveal relative mt-10 h-[15rem] overflow-hidden [clip-path:inset(0_round_1rem)] sm:h-[17rem] lg:col-span-1 lg:col-start-5 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:h-auto"
+            className="relative mt-8 aspect-video overflow-hidden border border-line bg-surface lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center"
           >
             <Image
-              src="https://cdn.playsunrise.net/site/about-wallpaper.jpg"
+              src="https://cdn.playsunrise.net/site/media/nether.webp"
               alt={t.imageAlt}
               fill
-              sizes="(min-width: 1024px) 39rem, 100vw"
-              className="-scale-x-100 object-cover object-[30%_center]"
+              sizes="(min-width: 1280px) 34rem, (min-width: 1024px) 44vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>

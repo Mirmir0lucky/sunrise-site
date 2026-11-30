@@ -65,7 +65,7 @@
       "fork": "Sunrise es un fork de la comunidad de <upstream>Horizon</upstream>, hecho para facilitar el desarrollo y publicar funciones que aún están en desarrollo.",
       "lead": "Sunrise, a veces llamado Minecraft Rust Edition, rehace Minecraft: Java Edition 26.3 en Rust, subsistema a subsistema, y somete cada pieza a las mismas entradas que el juego vanilla hasta que las salidas son idénticas.",
       "contributors": "Ver colaboradores",
-      "imageAlt": "Un molino de Minecraft sobre un campo de lavanda",
+      "imageAlt": "Un bosque carmesí sobre un lago de lava en el Nether",
       "points": {
         "copy": {
           "title": "Tu propia copia",
@@ -113,10 +113,11 @@
     "contributors": {
       "eyebrow": "Colaboradores de Horizon",
       "title": "Hecho por {n} personas.",
-      "claude": "…y<claude/>Claude también",
       "titleFallback": "Hecho por sus colaboradores.",
       "lead": "Todos los que tienen commits en Horizon, a través de {repo}, primero los que más.",
-      "all": "Todos los colaboradores en GitHub",
+      "all": "Colaboradores en GitHub",
+      "more": "Mostrar {n} colaboradores más",
+      "less": "Ocultar colaboradores adicionales",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },
@@ -131,9 +132,9 @@
     "closing": {
       "title": "¿Listo para jugar?",
       "lead": "Usa tu copia de Minecraft: Java Edition 26.3 para iniciar Sunrise.",
-      "download": "Descargar el launcher",
-      "github": "Dale una estrella en GitHub",
-      "contributors": "Conoce a los colaboradores"
+      "download": "Descargar Sunrise",
+      "github": "Código en GitHub",
+      "contributors": "Ver colaboradores"
     },
     "parity": {
       "harnesses": "pruebas diferenciales cuando empezamos: cada una pasa las mismas entradas por Sunrise y por el cliente y el servidor vanilla, y compara lo que sale.",

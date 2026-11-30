@@ -4,7 +4,7 @@ import { About } from "@/components/about";
 import { Community } from "@/components/community";
 import { Contributors } from "@/components/contributors";
 import { getReleases } from "@/components/github-releases";
-import { AppleIcon, DownloadIcon, GitHubIcon, LinuxIcon, SunriseMark, WindowsIcon } from "@/components/icons";
+import { AppleIcon, DownloadIcon, GitHubIcon, LinuxIcon, WindowsIcon } from "@/components/icons";
 import { Hero } from "@/components/hero";
 import { getMessages, type Locale } from "@/components/i18n";
 import { JsonLd } from "@/components/json-ld";
@@ -141,22 +141,19 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <Contributors locale={locale} />
       <section aria-labelledby="home-download-title" className="mx-auto w-full max-w-7xl px-5 pt-12 pb-10 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-6 border-y border-line py-6 sm:py-10">
-          <div className="flex min-w-0 items-start gap-4 sm:gap-5">
-            <span className="feature-icon"><SunriseMark className="size-6" aria-hidden /></span>
-            <div>
-              <h2 id="home-download-title" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                {t.title}
-              </h2>
-              <p className="mt-2 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <a href={GITHUB_URL} className="sun-link inline-flex items-center gap-2 text-muted hover:text-foreground">
-                  <GitHubIcon className="size-4" />
-                  {t.github}
-                </a>
-                <a href={CONTRIBUTORS_URL} className="sun-link text-muted hover:text-foreground">
-                  {t.contributors}
-                </a>
-              </div>
+          <div className="min-w-0">
+            <h2 id="home-download-title" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {t.title}
+            </h2>
+            <p className="mt-2 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
+            <div className="mt-4 flex flex-wrap gap-2.5 text-sm">
+              <a href={GITHUB_URL} className="sun-button-secondary inline-flex min-h-10 items-center gap-2 px-3.5 py-2">
+                <GitHubIcon className="size-4" />
+                {t.github}
+              </a>
+              <a href={CONTRIBUTORS_URL} className="sun-button-secondary inline-flex min-h-10 items-center px-3.5 py-2">
+                {t.contributors}
+              </a>
             </div>
           </div>
           <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">

@@ -65,7 +65,7 @@
       "fork": "Sunrise is a community fork of <upstream>Horizon</upstream>, made to ease development and to ship features that are still in development.",
       "lead": "Sunrise, sometimes called Minecraft Rust Edition, rebuilds Minecraft: Java Edition 26.3 in Rust, one subsystem at a time, and holds every piece to the same inputs as the vanilla game until the outputs are identical.",
       "contributors": "Visit contributors",
-      "imageAlt": "A Minecraft windmill above a field of lavender",
+      "imageAlt": "A crimson forest above a lava lake in the Nether",
       "points": {
         "copy": {
           "title": "Your own copy",
@@ -113,10 +113,11 @@
     "contributors": {
       "eyebrow": "Horizon contributors",
       "title": "Built by {n} people.",
-      "claude": "…and<claude/>Claude too",
       "titleFallback": "Built by its contributors.",
       "lead": "Everyone with commits in Horizon, through {repo}, most commits first.",
-      "all": "All contributors on GitHub",
+      "all": "GitHub contributors",
+      "more": "Show {n} more contributors",
+      "less": "Hide additional contributors",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },
@@ -131,9 +132,9 @@
     "closing": {
       "title": "Ready to play?",
       "lead": "Use your copy of Minecraft: Java Edition 26.3 to launch Sunrise.",
-      "download": "Download the launcher",
-      "github": "Star on GitHub",
-      "contributors": "Meet the contributors"
+      "download": "Get Sunrise",
+      "github": "Source on GitHub",
+      "contributors": "See contributors"
     },
     "parity": {
       "harnesses": "differential harnesses when we started: each drives the same inputs through Sunrise and through the vanilla client and server, and compares what comes out.",
