@@ -180,11 +180,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="footer-dock">
-        <a href="#" aria-label={t.backToTop} className="footer-wordmark">
+        <div aria-hidden="true" className="footer-wordmark">
           {"Sunrise".split("").map((letter, index) => (
-            <span key={index} aria-hidden="true">{letter}</span>
+            <span key={index}>{letter}</span>
           ))}
-        </a>
+        </div>
       </div>
     </footer>
   );

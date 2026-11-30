@@ -1,9 +1,10 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { About } from "@/components/about";
 import { Community } from "@/components/community";
 import { Contributors } from "@/components/contributors";
 import { getReleases } from "@/components/github-releases";
-import { AppleIcon, DownloadIcon, GitHubIcon, LinuxIcon, WindowsIcon } from "@/components/icons";
+import { AppleIcon, DownloadIcon, GitHubIcon, LinuxIcon, SunriseMark, WindowsIcon } from "@/components/icons";
 import { Hero } from "@/components/hero";
 import { getMessages, type Locale } from "@/components/i18n";
 import { JsonLd } from "@/components/json-ld";
@@ -23,9 +24,9 @@ import {
 } from "@/components/site";
 
 const PLATFORMS = [
-  { id: "windows", name: "Windows", architecture: "x64", icon: WindowsIcon },
-  { id: "linux", name: "Linux", architecture: "x86_64", icon: LinuxIcon },
-  { id: "macos", name: "macOS", architecture: "Apple Silicon", icon: AppleIcon },
+  { id: "windows", name: "Windows", architecture: "x64", color: "#8ac8ff", icon: WindowsIcon },
+  { id: "linux", name: "Linux", architecture: "x86_64", color: "#f2c76f", icon: LinuxIcon },
+  { id: "macos", name: "macOS", architecture: "Apple Silicon", color: "#cfb9f5", icon: AppleIcon },
 ] as const;
 
 const SCREENSHOTS = [
@@ -105,7 +106,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <p className="mt-2 max-w-lg leading-relaxed text-muted">{platforms.lead}</p>
           </div>
           <ul className="platform-grid">
-            {PLATFORMS.map(({ id, name, architecture, icon: Icon }) => (
+            {PLATFORMS.map(({ id, name, architecture, color, icon: Icon }) => (
               <li key={id} className="platform-card">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="feature-icon"><Icon className="size-5" aria-hidden /></span>
@@ -115,7 +116,18 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   </div>
                 </div>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{platforms[id]}</p>
-                <Link href={DOWNLOAD_URL + "#" + id} className="sun-button-secondary mt-4 inline-flex min-h-10 items-center justify-center px-3.5 text-sm">
+                <Link
+                  href={DOWNLOAD_URL + "#" + id}
+                  data-platform={id}
+                  className="sun-button-secondary mt-4 inline-flex min-h-10 items-center justify-center px-3.5 text-sm"
+                  style={{
+                    "--button-fill": color,
+                    "--button-hover": "color-mix(in srgb, " + color + " 80%, #fff)",
+                    "--button-ink": "#101017",
+                    "--button-stroke": color,
+                    "--button-shadow": "color-mix(in srgb, " + color + " 52%, #000)",
+                  } as CSSProperties}
+                >
                   {platforms.download + " " + name}
                 </Link>
               </li>
@@ -127,27 +139,30 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <Community locale={locale} />
       <Parity locale={locale} />
       <Contributors locale={locale} />
-      <section aria-labelledby="home-download-title" className="mx-auto w-full max-w-5xl px-5 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-14">
-        <div className="home-download-panel">
-          <h2 id="home-download-title" className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {t.title}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-pretty text-muted">
-            {t.lead}
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
-              <DownloadIcon className="size-4" />
-              {t.download}
-            </Link>
-            <a href={GITHUB_URL} className="sun-button-secondary inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
-              <GitHubIcon className="size-4" />
-              {t.github}
-            </a>
-            <a href={CONTRIBUTORS_URL} className="sun-button-secondary inline-flex min-h-12 items-center justify-center px-5 py-2">
-              {t.contributors}
-            </a>
+      <section aria-labelledby="home-download-title" className="mx-auto w-full max-w-7xl px-5 pt-12 pb-10 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-y border-line py-6 sm:py-10">
+          <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+            <span className="feature-icon"><SunriseMark className="size-6" aria-hidden /></span>
+            <div>
+              <h2 id="home-download-title" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t.title}
+              </h2>
+              <p className="mt-2 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href={GITHUB_URL} className="sun-link inline-flex items-center gap-2 text-muted hover:text-foreground">
+                  <GitHubIcon className="size-4" />
+                  {t.github}
+                </a>
+                <a href={CONTRIBUTORS_URL} className="sun-link text-muted hover:text-foreground">
+                  {t.contributors}
+                </a>
+              </div>
+            </div>
           </div>
+          <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
+            <DownloadIcon className="size-4" />
+            {t.download}
+          </Link>
         </div>
       </section>
     </main>

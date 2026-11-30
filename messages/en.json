@@ -36,7 +36,6 @@
       "privacy": "Privacy policy"
     },
     "linksLabel": "More",
-    "backToTop": "Sunrise — Back to top",
     "links": {
       "faq": "FAQ",
       "apiGaps": "API gaps"
@@ -58,10 +57,7 @@
       "titleAccent": "rebuilt in Rust.",
       "lead": "The Minecraft: Java Edition 26.3 client and its game logic, rewritten in Rust and checked against the vanilla game by differential harnesses.",
       "download": "Download the launcher",
-      "github": "View on GitHub",
-      "launcher": "Launcher {version}",
-      "downloadsTitle": "Downloads of the launcher from GitHub, all versions, updates included",
-      "downloads": "<n>{n}</n> downloads"
+      "github": "View on GitHub"
     },
     "about": {
       "eyebrow": "What it is",
@@ -122,13 +118,7 @@
       "lead": "Everyone with commits in Horizon, through {repo}, most commits first.",
       "all": "All contributors on GitHub",
       "oneCommit": "1 commit",
-      "commits": "{n} commits",
-      "webDeveloper": "Site maker",
-      "onePull": "1 pull request to this site",
-      "pulls": "{n} pull requests to this site",
-      "siteTitle": "This site",
-      "siteLead": "playsunrise.net is made by Xmilon and Umut, in {repo}, and grew out of the Horizon site.",
-      "originalSite": "Made the original Horizon site"
+      "commits": "{n} commits"
     },
     "platforms": {
       "title": "Play on your desktop",
@@ -139,8 +129,8 @@
       "download": "Download for"
     },
     "closing": {
-      "title": "Try Sunrise on your machine.",
-      "lead": "Download the launcher for Windows, macOS or Linux and run Sunrise with your own copy of Minecraft: Java Edition 26.3.",
+      "title": "Ready to play?",
+      "lead": "Use your copy of Minecraft: Java Edition 26.3 to launch Sunrise.",
       "download": "Download the launcher",
       "github": "Star on GitHub",
       "contributors": "Meet the contributors"

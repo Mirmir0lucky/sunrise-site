@@ -1,27 +1,18 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { HorizonScene } from "@/components/horizon-scene";
-import { AppleIcon, DownloadIcon, GitHubIcon, LinuxIcon, RustIcon, WindowsIcon } from "@/components/icons";
-import { getLauncherDownloads, getLauncherRelease, launcherBuild } from "@/components/github-releases";
-import { format, getMessages, NUMBER_LOCALE, rich, type Locale } from "@/components/i18n";
-import { LauncherLink, LauncherMeta } from "@/components/launcher-download";
+import { DownloadIcon, GitHubIcon, RustIcon } from "@/components/icons";
+import { getLauncherRelease, launcherBuild } from "@/components/github-releases";
+import { getMessages, rich, type Locale } from "@/components/i18n";
+import { LauncherLink } from "@/components/launcher-download";
 import { GITHUB_URL, RUST_WIKI_URL } from "@/components/links";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
-function Dot() {
-  return (
-    <span aria-hidden className="mx-2 text-muted">
-      ·
-    </span>
-  );
-}
-
 export async function Hero({ locale }: { locale: Locale }) {
   const { home } = getMessages(locale);
   const t = home.hero;
-  const [release, downloads] = await Promise.all([getLauncherRelease(), getLauncherDownloads()]);
-  const launcher = launcherBuild(release);
+  const launcher = launcherBuild(await getLauncherRelease());
   return (
     <section className="sunrise-hero">
       <HorizonScene className="hero-landscape absolute inset-0 -z-20" />
@@ -80,38 +71,6 @@ export async function Hero({ locale }: { locale: Locale }) {
               {t.github}
             </a>
           </div>
-        </div>
-
-        <div className="rise sunrise-launcher-bar" style={delay(200)}>
-          <div className="flex flex-wrap items-center gap-2">
-            <LauncherLink build={launcher} os="windows" className="hero-platform">
-              <WindowsIcon className="size-3.5" />
-              Windows
-            </LauncherLink>
-            <LauncherLink build={launcher} os="macos" className="hero-platform">
-              <AppleIcon className="size-4" />
-              macOS
-            </LauncherLink>
-            <LauncherLink build={launcher} os="linux" className="hero-platform">
-              <LinuxIcon className="size-4" />
-              Linux
-            </LauncherLink>
-          </div>
-          {(launcher || downloads !== null) && (
-            <div className="flex flex-wrap items-center gap-y-1 text-sm text-muted">
-              <LauncherMeta build={launcher} label={t.launcher} dot={<Dot />} />
-              {downloads !== null && (
-                <>
-                  {launcher && <Dot />}
-                  <span title={t.downloadsTitle}>
-                    {rich(format(t.downloads, { n: downloads.toLocaleString(NUMBER_LOCALE[locale]) }), {
-                      n: (chunks) => <span className="tabular-nums">{chunks}</span>,
-                    })}
-                  </span>
-                </>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </section>

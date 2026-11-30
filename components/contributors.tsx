@@ -5,7 +5,6 @@ import { githubFetch } from "@/components/github-api";
 import { format, getMessages, NUMBER_LOCALE, rich, type Locale } from "@/components/i18n";
 import { ClaudeIcon, ExternalLinkIcon } from "@/components/icons";
 import { MOD_API_REPO, MOD_API_REPO_URL } from "@/components/links";
-import { avatarUrl, memberOf, ORIGINAL_SITE_MAKER, profileUrl, SITE_MAKERS, SITE_REPO } from "@/components/team";
 
 // Include Horizon's inherited history alongside new contributions to Ari's fork.
 const REPO = MOD_API_REPO;
@@ -43,26 +42,6 @@ export async function getContributors(): Promise<Contributor[] | null> {
     .map((c) => ({ login: c.login, avatar: c.avatar_url, url: c.html_url, commits: c.contributions }));
 }
 
-// How many pull requests each site maker opened on this site's repository.
-export async function getSitePulls(): Promise<Record<string, number> | null> {
-  "use cache";
-  cacheTag(TAGS.main);
-  try {
-    const counts = await Promise.all(
-      SITE_MAKERS.map(async (login) => {
-        const res = await githubFetch(`/search/issues?q=${encodeURIComponent(`repo:${SITE_REPO} is:pr author:${login}`)}&per_page=1`);
-        if (!res.ok) throw new Error(`GitHub responded ${res.status} ${res.statusText}`);
-        return [login, ((await res.json()) as { total_count: number }).total_count] as const;
-      }),
-    );
-    cacheLife("hours");
-    return Object.fromEntries(counts);
-  } catch (error) {
-    console.error(`Couldn't count pull requests in ${SITE_REPO}:`, error);
-    cacheLife("minutes");
-    return null;
-  }
-}
 
 export async function Contributors({ locale }: { locale: Locale }) {
   const { common, home } = getMessages(locale);
@@ -74,19 +53,9 @@ export async function Contributors({ locale }: { locale: Locale }) {
     avatar: c.avatar,
     url: c.url,
   });
-  const [contributors, pulls] = await Promise.all([getContributors(), getSitePulls()]);
+  const contributors = await getContributors();
   const cards: Card[] = contributors?.slice(0, FEATURED).map(committerCard) ?? [];
   const rest = contributors?.slice(FEATURED) ?? [];
-  const pullCount = (n: number) => (n === 1 ? t.onePull : format(t.pulls, { n: n.toLocaleString(NUMBER_LOCALE[locale]) }));
-  const siteCards: Card[] = [
-    ...SITE_MAKERS.map((login) => ({
-      name: memberOf(login)?.name ?? login,
-      detail: pulls?.[login] !== undefined ? pullCount(pulls[login]) : t.webDeveloper,
-      avatar: avatarUrl(login),
-      url: profileUrl(login),
-    })),
-    { ...ORIGINAL_SITE_MAKER, detail: t.originalSite },
-  ];
 
   return (
     <section id="contributors" aria-labelledby="contributors-title" className="scroll-mt-14 pb-8">
@@ -155,12 +124,6 @@ export async function Contributors({ locale }: { locale: Locale }) {
             ))}
           </ul>
         )}
-
-        <div className="reveal mt-16">
-          <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-white">{t.siteTitle}</h3>
-          <p className="mt-2 max-w-md text-[15px] leading-relaxed text-pretty text-white/60">{format(t.siteLead, { repo: SITE_REPO })}</p>
-          <CardList cards={siteCards} />
-        </div>
       </div>
     </section>
   );

@@ -1198,35 +1198,6 @@ select optgroup {
   border-radius: 0.5rem;
 }
 
-.sunrise-launcher-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: 0.875rem;
-  border-block: 1px solid var(--line);
-}
-
-.hero-platform {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0.625rem;
-  border: 1px solid transparent;
-  border-radius: 0.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.hero-platform:is(:hover, :focus-visible) {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--foreground);
-}
-
 @media (min-width: 55rem) {
   .sunrise-hero {
     padding-bottom: clamp(10rem, 27svh, 18rem);
@@ -1246,14 +1217,6 @@ select optgroup {
   .nav-link {
     padding-inline: 0.625rem;
   }
-}
-
-.home-download-panel {
-  padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1rem, 4vw, 3rem);
-  border: 1px solid var(--line);
-  border-radius: 0.625rem;
-  background: var(--surface);
-  text-align: center;
 }
 
 .footer-dock {
@@ -1284,14 +1247,8 @@ select optgroup {
   flex: 0 0 auto;
 }
 
-.footer-wordmark span:hover,
-.footer-wordmark:focus-visible span {
+.footer-wordmark span:hover {
   color: var(--action);
-}
-
-.footer-wordmark:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

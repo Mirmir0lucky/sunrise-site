@@ -48,7 +48,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
           })),
         }}
       />
-      <article className="mx-auto w-full max-w-3xl px-6 pt-32 pb-20 text-[16px] leading-relaxed text-pretty text-white/70 sm:pt-40 sm:pb-28 lg:px-10">
+      <article className="mx-auto w-full max-w-7xl px-6 pt-32 pb-20 text-[16px] leading-relaxed text-pretty text-white/70 sm:pt-40 sm:pb-28 lg:px-10">
         <p className="text-sm font-medium text-white/60">{t.kicker}</p>
         <h1 className="mt-4 font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-white">
           <span className="block">{t.titleA}</span>
@@ -56,23 +56,25 @@ export function FaqPage({ locale }: { locale: Locale }) {
         </h1>
         <p className="page-intro mt-5 text-lg text-muted">{t.lead}</p>
 
-        {items.map((item) => (
-          <section key={item.q} className="glass-panel mt-4 border border-line px-5 py-5 sm:px-7 sm:py-6">
-            <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
-            <p className="mt-4">
-              {rich(item.a, {
-                horizon: out(UPSTREAM_URL),
-                releases: inSite("/releases"),
-                source: out(`${GAME_URL}/tree/${GAME_REF}`),
-                mods: inSite("/mods"),
-                apigaps: inSite("/api-gaps"),
-                issues: out(`${GAME_URL}/issues`),
-                board: out(BOARD_URL),
-                privacy: inSite("/privacy"),
-              })}
-            </p>
-          </section>
-        ))}
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          {items.map((item) => (
+            <section key={item.q} className="min-w-0 border border-line bg-surface p-5 sm:p-6">
+              <h2 className="font-display text-[1.45rem] leading-tight font-semibold tracking-[-0.02em] text-white">{item.q}</h2>
+              <p className="mt-4">
+                {rich(item.a, {
+                  horizon: out(UPSTREAM_URL),
+                  releases: inSite("/releases"),
+                  source: out(`${GAME_URL}/tree/${GAME_REF}`),
+                  mods: inSite("/mods"),
+                  apigaps: inSite("/api-gaps"),
+                  issues: out(`${GAME_URL}/issues`),
+                  board: out(BOARD_URL),
+                  privacy: inSite("/privacy"),
+                })}
+              </p>
+            </section>
+          ))}
+        </div>
       </article>
     </main>
   );
