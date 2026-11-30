@@ -145,7 +145,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             {t.title}
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-pretty text-muted">{t.lead}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="home-closing-actions mt-6 flex flex-wrap justify-center gap-3">
             <Link href={DOWNLOAD_URL} className="sun-button inline-flex min-h-12 items-center justify-center gap-2 px-5 py-2">
               <DownloadIcon className="size-4" />
               {t.download}

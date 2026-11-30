@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* OLED black with lavender accents. */
+  /* OLED black with a warm highlight reserved for primary actions. */
   --background: #000;
   --control-radius: 0;
   --foreground: #f7f6f3;
   --muted: #b1b0b6;
-  --surface: #101017;
-  --sky-surface: #171522;
-  --lavender: #221c31;
-  --line: #373044;
-  --accent: #eadcff;
-  --accent-ink: #d0afff;
-  --brand: #64439d;
-  --brand-hover: #7652b1;
-  --action: #cfaeff;
+  --surface: #0d0d10;
+  --sky-surface: #121215;
+  --lavender: #19191e;
+  --line: #303038;
+  --accent: #ffe1a1;
+  --accent-ink: #ffb36e;
+  --brand: #9d3921;
+  --brand-hover: #ac3e21;
+  --action: #ff945e;
   --neon: var(--action);
-  --action-hover: #e0c9ff;
-  --action-ink: #211333;
+  --action-hover: #ffad7d;
+  --action-ink: #1a1009;
   --warning-ink: #f5cd8b;
   --warm-ink: #f5be9d;
   --danger-ink: #ffb6b0;
@@ -1032,7 +1032,7 @@ select optgroup {
   --button-hover: var(--action-hover);
   --button-ink: var(--action-ink);
   --button-stroke: var(--action);
-  --button-shadow: color-mix(in srgb, var(--action) 58%, #000);
+  --button-shadow: #ac502e;
   min-width: 0;
   border: 2px solid var(--button-stroke);
   border-radius: var(--control-radius);
@@ -1067,6 +1067,26 @@ select optgroup {
 .ui-button {
   --button-shadow: #4c4c55;
   box-shadow: 2px 2px 0 var(--button-shadow);
+}
+
+.home-closing-actions .sun-button {
+  --button-fill: #cfaeff;
+  --button-hover: #e0c9ff;
+  --button-ink: #211333;
+  --button-stroke: #cfaeff;
+  --button-shadow: #7753a0;
+}
+
+.home-closing-actions .sun-button-secondary {
+  --button-fill: #211833;
+  --button-hover: #302248;
+  --button-ink: #eadcff;
+  --button-stroke: #cfaeff;
+  --button-shadow: #7753a0;
+}
+
+.home-closing-actions a:focus-visible {
+  outline-color: #eadcff;
 }
 
 .team-chip img {
@@ -1248,7 +1268,7 @@ select optgroup {
 }
 
 .footer-wordmark span:hover {
-  color: #ff945e;
+  color: var(--action);
 }
 
 @media (prefers-reduced-motion: no-preference) {
