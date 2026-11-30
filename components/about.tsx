@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AboutIntro } from "@/components/about-intro";
 import { ChipIcon, CodeIcon, DriveIcon, ExternalLinkIcon } from "@/components/icons";
 import { getMessages, type Locale } from "@/components/i18n";
 import { rich } from "@/components/i18n-text";
@@ -40,20 +41,8 @@ export function About({ locale }: { locale: Locale }) {
             </h2>
           </div>
 
-          <div className="reveal relative z-20 mt-5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:pt-8">
-            <p className="text-lg leading-relaxed text-pretty text-muted">
-              {t.lead}
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-pretty text-white/55">
-              {rich(t.fork, {
-                upstream: (text) => (
-                  <a href={UPSTREAM_URL} target="_blank" rel="noreferrer" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
-                    {text}
-                    <span className="sr-only"> {common.newTab}</span>
-                  </a>
-                ),
-              })}
-            </p>
+          <div className="relative z-20 mt-5 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:pt-8">
+            <AboutIntro lead={t.lead} fork={t.fork} newTab={common.newTab} />
             <div className="mt-6">
               <h3 className="text-[14px] font-medium text-white/70">{t.team.title}</h3>
               <SunriseTeam newTab={common.newTab} />

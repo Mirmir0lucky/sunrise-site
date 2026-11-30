@@ -1419,3 +1419,10 @@ select optgroup {
     from { opacity: 0.84; transform: translateY(3px) scale(0.98); }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-intro[data-typing="waiting"] [data-type-letter],
+  .about-intro[data-typing="running"] [data-type-letter]:not([data-typed]) {
+    opacity: 0;
+  }
+}
