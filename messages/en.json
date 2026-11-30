@@ -121,6 +121,8 @@
       "profile": "GitHub profile",
       "empty": "No contributors match that search.",
       "more": "Show more contributors",
+      "showAvatars": "Show all {n} contributor photos",
+      "hideAvatars": "Hide contributor photos",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },

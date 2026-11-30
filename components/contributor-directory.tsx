@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { GitHubIcon, SearchIcon } from "@/components/icons";
+import { useId, useState } from "react";
+import { ChevronDownIcon, GitHubIcon, SearchIcon } from "@/components/icons";
 import type { Messages } from "@/components/i18n";
 import { format, type Locale } from "@/components/i18n-text";
 
@@ -24,6 +24,8 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
 }) {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const [showAvatars, setShowAvatars] = useState(false);
+  const avatarGridId = useId();
   const term = query.trim().replace(/^@/, "").toLowerCase();
   const matching = contributors.filter(({ login, name }) =>
     login.toLowerCase().includes(term) || name?.toLowerCase().includes(term)
@@ -89,6 +91,41 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
           {labels.more}
         </button>
       )}
+
+      <button
+        type="button"
+        aria-expanded={showAvatars}
+        aria-controls={avatarGridId}
+        onClick={() => setShowAvatars((open) => !open)}
+        className="sun-button-secondary mt-4 flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm"
+      >
+        <span>{showAvatars ? labels.hideAvatars : format(labels.showAvatars, { n: number(contributors.length) })}</span>
+        <ChevronDownIcon
+          className={`size-4 shrink-0 motion-safe:transition-transform ${showAvatars ? "rotate-180" : ""}`}
+          aria-hidden
+        />
+      </button>
+
+      <div id={avatarGridId} hidden={!showAvatars}>
+        {showAvatars && (
+          <ul className="mt-3 flex flex-wrap gap-2 border border-line bg-surface p-4">
+            {contributors.map(({ login, name, avatar, url }) => (
+              <li key={login}>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={name ? name + " (@" + login + ")" : "@" + login}
+                  className="block rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <Image src={avatar} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full border border-line object-cover hover:border-accent-ink" />
+                  <span className="sr-only">@{login} {newTab}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

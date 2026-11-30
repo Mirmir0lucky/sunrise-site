@@ -121,6 +121,8 @@
       "profile": "Perfil de GitHub",
       "empty": "No hay colaboradores que coincidan con la búsqueda.",
       "more": "Mostrar más colaboradores",
+      "showAvatars": "Mostrar las {n} fotos de colaboradores",
+      "hideAvatars": "Ocultar fotos de colaboradores",
       "oneCommit": "1 commit",
       "commits": "{n} commits"
     },
