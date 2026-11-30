@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ChevronDownIcon, GitHubIcon, SearchIcon } from "@/components/icons";
 import type { Messages } from "@/components/i18n";
 import { format, type Locale } from "@/components/i18n-text";
 
 const PAGE_SIZE = 6;
+const AVATAR_LABEL_WIDTH = 176;
 
 export type Contributor = {
   login: string;
@@ -26,12 +27,28 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [showAvatars, setShowAvatars] = useState(false);
   const avatarGridId = useId();
+  const avatarGrid = useRef<HTMLDivElement>(null);
+  const [avatarLabel, setAvatarLabel] = useState<{ login: string; commits: number; left: number; top: number } | null>(null);
   const term = query.trim().replace(/^@/, "").toLowerCase();
   const matching = contributors.filter(({ login, name }) =>
     login.toLowerCase().includes(term) || name?.toLowerCase().includes(term)
   );
   const visible = matching.slice(0, limit);
   const number = (n: number) => n.toLocaleString(locale);
+  const commitCount = (n: number) => n === 1 ? labels.oneCommit : format(labels.commits, { n: number(n) });
+
+  const showAvatarLabel = (target: HTMLAnchorElement, login: string, commits: number) => {
+    const grid = avatarGrid.current?.getBoundingClientRect();
+    if (!grid) return;
+    const photo = target.getBoundingClientRect();
+    const centered = photo.left - grid.left + (photo.width - AVATAR_LABEL_WIDTH) / 2;
+    setAvatarLabel({
+      login,
+      commits,
+      left: Math.max(0, Math.min(centered, grid.width - AVATAR_LABEL_WIDTH)),
+      top: photo.top - grid.top,
+    });
+  };
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -71,7 +88,7 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm">
                 <span className="text-muted tabular-nums">
-                  {commits === 1 ? labels.oneCommit : format(labels.commits, { n: number(commits) })}
+                  {commitCount(commits)}
                 </span>
                 <a href={url} target="_blank" rel="noreferrer" className="sun-link inline-flex items-center gap-1.5 font-medium text-accent-ink">
                   <GitHubIcon className="size-4" aria-hidden />
@@ -96,7 +113,10 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
         type="button"
         aria-expanded={showAvatars}
         aria-controls={avatarGridId}
-        onClick={() => setShowAvatars((open) => !open)}
+        onClick={() => {
+          setAvatarLabel(null);
+          setShowAvatars((open) => !open);
+        }}
         className="sun-button-secondary mt-4 flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm"
       >
         <span>{showAvatars ? labels.hideAvatars : format(labels.showAvatars, { n: number(contributors.length) })}</span>
@@ -106,24 +126,44 @@ export function ContributorDirectory({ contributors, locale, labels, newTab }: {
         />
       </button>
 
-      <div id={avatarGridId} hidden={!showAvatars}>
+      <div ref={avatarGrid} id={avatarGridId} hidden={!showAvatars} className="relative">
         {showAvatars && (
           <ul className="mt-3 flex flex-wrap gap-2 border border-line bg-surface p-4">
-            {contributors.map(({ login, name, avatar, url }) => (
+            {contributors.map(({ login, avatar, url, commits }) => (
               <li key={login}>
                 <a
                   href={url}
                   target="_blank"
                   rel="noreferrer"
-                  title={name ? name + " (@" + login + ")" : "@" + login}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "touch") showAvatarLabel(event.currentTarget, login, commits);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (document.activeElement !== event.currentTarget) setAvatarLabel(null);
+                  }}
+                  onFocus={(event) => showAvatarLabel(event.currentTarget, login, commits)}
+                  onBlur={() => setAvatarLabel(null)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") setAvatarLabel(null);
+                  }}
                   className="block rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <Image src={avatar} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full border border-line object-cover hover:border-accent-ink" />
-                  <span className="sr-only">@{login} {newTab}</span>
+                  <span className="sr-only">@{login} · {commitCount(commits)} {newTab}</span>
                 </a>
               </li>
             ))}
           </ul>
+        )}
+        {showAvatars && avatarLabel && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-10 -mt-2 max-w-full -translate-y-full border border-line bg-sky-surface px-2.5 py-1.5 text-sm shadow-lg"
+            style={{ width: AVATAR_LABEL_WIDTH, left: avatarLabel.left, top: avatarLabel.top }}
+          >
+            <div className="break-all font-medium text-foreground">@{avatarLabel.login}</div>
+            <div className="text-xs text-muted tabular-nums">{commitCount(avatarLabel.commits)}</div>
+          </div>
         )}
       </div>
     </div>

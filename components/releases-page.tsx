@@ -4,6 +4,7 @@ import { GAME_REPO } from "@/components/game-repo";
 import { HorizonScene } from "@/components/horizon-scene";
 import { format, getMessages, NUMBER_LOCALE, rich, type Locale, type Messages } from "@/components/i18n";
 import { DownloadIcon, ExternalLinkIcon, GitHubIcon, MoonIcon } from "@/components/icons";
+import { releaseHighlights } from "@/components/release-highlights";
 import { ReleaseItem, ReleaseList, ReleaseViews } from "@/components/release-seen";
 
 type T = Messages["releases"];
@@ -53,6 +54,7 @@ function Dot() {
 
 function ReleaseSummary({ release, locale, t }: { release: Release; locale: Locale; t: T }) {
   const { name, headline } = splitTitle(release.title);
+  const highlights = releaseHighlights(release.notes);
   return (
     <>
       <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -68,6 +70,19 @@ function ReleaseSummary({ release, locale, t }: { release: Release; locale: Loca
         {release.tag}
         <ReleaseViews id={release.id} t={t.list} numberLocale={NUMBER_LOCALE[locale]} />
       </span>
+      {highlights.length > 0 && (
+        <span className="release-highlights mt-3 block border-l border-line pl-3">
+          <span className="block text-xs font-semibold text-accent-ink">{t.highlights}</span>
+          <span role="list" className="mt-1 block text-sm leading-relaxed text-muted">
+            {highlights.map((highlight, index) => (
+              <span key={index} role="listitem" className="flex items-baseline gap-2">
+                <span aria-hidden className="text-accent-ink">•</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{highlight}</span>
+              </span>
+            ))}
+          </span>
+        </span>
+      )}
     </>
   );
 }
@@ -77,6 +92,8 @@ function ReleaseBody({ release, t, newTab }: { release: Release; t: T; newTab: s
     <>
       {release.notesHtml ? (
         <div className="release-notes" dangerouslySetInnerHTML={{ __html: release.notesHtml }} />
+      ) : release.notes.trim() ? (
+        <p className="release-notes whitespace-pre-wrap">{release.notes}</p>
       ) : (
         <p className="text-[15px] text-muted">{t.noNotes}</p>
       )}
